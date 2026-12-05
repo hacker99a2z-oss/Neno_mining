@@ -8,16 +8,6 @@ const WORLD_WIDTH = 1300;
 const WORLD_HEIGHT = 2300;
 const FRICTION = 0.92;
 
-// Pieces cut straight from the reference map picture (public/), placed at the picture's
-// layout scaled by PIC_SCALE so they line up with the mine and machine.
-const PIC_SCALE = 0.755;
-const PIC_OFFSET = { x: -30, y: -20 };
-const PIC_PIECES = [
-  { src: "/road_pond_area.png", alt: "Dirt road with wooden fences and pond", x: 0, y: 380, w: 705 },
-  { src: "/mining_trees.png", alt: "Trees beside the mining machine", x: 440, y: 60, w: 280 },
-  { src: "/rail_track.png", alt: "Rail track from the mine to the machine", x: 110, y: 250, w: 180 },
-];
-
 export function GameMap() {
   const viewRef = useRef<HTMLDivElement>(null);
   const worldRef = useRef<HTMLDivElement>(null);
@@ -116,20 +106,6 @@ export function GameMap() {
           backgroundRepeat: "repeat",
         }}
       >
-        {PIC_PIECES.map((p) => (
-          <img
-            key={p.src}
-            src={p.src}
-            alt={p.alt}
-            draggable={false}
-            className="pointer-events-none absolute"
-            style={{
-              left: p.x * PIC_SCALE + PIC_OFFSET.x,
-              top: p.y * PIC_SCALE + PIC_OFFSET.y,
-              width: p.w * PIC_SCALE,
-            }}
-          />
-        ))}
         <img
           src={goldMine.url}
           alt="Gold mine in the mountain"

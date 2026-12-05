@@ -30,3 +30,4 @@ use the editor.
 <!-- LOVABLE:END -->
 
 - Home screen is a draggable map (src/components/GameMap.tsx): fixed-size world panned with pointer drag + inertia; grass and map items are CDN assets placed by px on the world; why: user will keep adding items across a bigger-than-screen map.
+- Map buttons (e.g. machine ON/OFF) are <button>s; GameMap skips drag start when the pointer starts on a button so taps reach it. Fan spin is rAF-driven with eased speed for smooth start/stop.

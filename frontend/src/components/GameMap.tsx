@@ -1,6 +1,7 @@
 import { useEffect, useRef } from "react";
 import grassBackground from "@/assets/green_grass_background.png.asset.json";
 import goldMine from "@/assets/gold_mine_mountain.png.asset.json";
+import { MiningMachine } from "./MiningMachine";
 
 // Map world size in px; the screen shows a part of it and the player drags to see more.
 const WORLD_WIDTH = 1300;
@@ -44,6 +45,8 @@ export function GameMap() {
     };
 
     const down = (e: PointerEvent) => {
+      // Taps on map controls (buttons) must reach them, not start a drag.
+      if (e.target instanceof Element && e.target.closest("button")) return;
       dragging = true;
       cancelAnimationFrame(raf);
       vel.x = 0;
@@ -111,6 +114,7 @@ export function GameMap() {
           className="pointer-events-none absolute top-0 left-0"
           style={{ width: 210, filter: "drop-shadow(6px 10px 8px rgba(0,0,0,0.35))" }}
         />
+        <MiningMachine left={150} top={113} width={170} />
       </div>
     </div>
   );

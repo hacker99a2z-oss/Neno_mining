@@ -29,4 +29,4 @@ use the editor.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
 
-- Home screen background is a CDN asset (src/assets/green_grass_background.png.asset.json) covering the full screen; why: keep binaries out of the repo.
+- Home screen is a draggable map (src/components/GameMap.tsx): fixed-size world panned with pointer drag + inertia; grass and map items are CDN assets placed by px on the world; why: user will keep adding items across a bigger-than-screen map.

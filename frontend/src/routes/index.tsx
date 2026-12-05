@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import greenBackground from "@/assets/green_grass_background.png.asset.json";
+import { GameMap } from "@/components/GameMap";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -16,10 +16,5 @@ export const Route = createFileRoute("/")({
 });
 
 function Index() {
-  return (
-    <div
-      className="min-h-screen w-full bg-cover bg-center bg-no-repeat"
-      style={{ backgroundImage: `url(${greenBackground.url})` }}
-    />
-  );
+  return <GameMap />;
 }
